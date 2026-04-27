@@ -151,3 +151,4 @@ export const sampleData: TenderRecord[] = [
 ```env
 VITE_G2B_API_KEY=발급받은_API_키
 ```
+
