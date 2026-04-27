@@ -1,0 +1,271 @@
+.adm-page {
+  padding: 28px 32px;
+  background: #f1f5f9;
+  min-height: 100%;
+}
+
+.adm-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Hero */
+.adm-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  border-radius: 14px;
+  padding: 20px 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.adm-hero-icon { font-size: 36px; }
+
+.adm-hero-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.adm-hero-sub {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Grid */
+.adm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Card */
+.adm-card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.adm-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Account list */
+.adm-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adm-account-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+  background: #fafafa;
+  transition: background 0.15s;
+}
+
+.adm-account-row:hover { background: #f8fafc; }
+
+.adm-account-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+
+.adm-account-info { flex: 1; min-width: 0; }
+
+.adm-account-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.adm-account-email {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.adm-account-dept {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 1px;
+}
+
+.adm-account-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.adm-role-badge {
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.adm-account-pw {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.adm-pw-label {
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.adm-pw-val {
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Permission table */
+.adm-table-wrap { overflow-x: auto; }
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.adm-table thead {
+  background: #f8fafc;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.adm-table th {
+  padding: 10px 14px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 12px;
+  color: #475569;
+}
+
+.adm-table th:first-child { text-align: left; }
+
+.adm-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.adm-table tbody tr:last-child td { border-bottom: none; }
+.adm-table tbody tr:hover { background: #f8fafc; }
+
+.adm-perm-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.adm-th-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.center { text-align: center; }
+
+.adm-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.adm-check.yes { background: #dcfce7; color: #15803d; }
+.adm-check.no  { background: #f1f5f9; color: #cbd5e1; }
+
+/* Role descriptions */
+.adm-role-desc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.adm-role-desc {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+
+.adm-role-desc-badge {
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+
+.adm-role-desc-text {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* Notice */
+.adm-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fefce8;
+  border: 1px solid #fef08a;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #713f12;
+}
+
+@media (max-width: 900px) {
+  .adm-grid { grid-template-columns: 1fr; }
+  .adm-page { padding: 16px; }
+}

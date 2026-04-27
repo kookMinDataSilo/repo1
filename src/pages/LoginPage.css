@@ -1,0 +1,386 @@
+/* ── Wrap ─────────────────────────────────────────────────── */
+.logi-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a0f1e 0%, #0f172a 40%, #1a1f3a 100%);
+}
+
+/* ── BG circles ───────────────────────────────────────────── */
+.logi-bg { position: absolute; inset: 0; pointer-events: none; }
+
+.logi-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: logi-pulse 10s ease-in-out infinite;
+}
+
+.lc1 {
+  width: 600px; height: 600px;
+  background: #1d4ed8;
+  opacity: 0.15;
+  top: -200px; left: -150px;
+  animation-delay: 0s;
+}
+
+.lc2 {
+  width: 400px; height: 400px;
+  background: #7c3aed;
+  opacity: 0.12;
+  bottom: -100px; right: 20%;
+  animation-delay: 4s;
+}
+
+.lc3 {
+  width: 300px; height: 300px;
+  background: #0ea5e9;
+  opacity: 0.1;
+  top: 40%; right: -80px;
+  animation-delay: 2s;
+}
+
+@keyframes logi-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.1; }
+  50%       { transform: scale(1.15); opacity: 0.18; }
+}
+
+/* ── Inner ────────────────────────────────────────────────── */
+.logi-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+}
+
+/* ── Brand Panel ──────────────────────────────────────────── */
+.logi-brand {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 60px 64px;
+}
+
+.logi-brand-inner {
+  max-width: 500px;
+  width: 100%;
+}
+
+.logi-brand-logo { margin-bottom: 32px; }
+
+.logi-brand-badge {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.logi-brand-title {
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: white;
+  margin: 0 0 20px;
+  letter-spacing: -1.5px;
+}
+
+.logi-brand-accent {
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logi-brand-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 40px;
+}
+
+.logi-brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.logi-brand-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+
+.logi-brand-feature span:first-child { font-size: 18px; }
+
+/* ── Form Panel ───────────────────────────────────────────── */
+.logi-form-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 48px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+}
+
+/* ── Form Card ────────────────────────────────────────────── */
+.logi-form-card {
+  width: 100%;
+  max-width: 460px;
+  background: white;
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.logi-form-header {
+  margin-bottom: 28px;
+}
+
+.logi-form-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 6px;
+}
+
+.logi-form-sub {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ── Field ────────────────────────────────────────────────── */
+.logi-form { display: flex; flex-direction: column; gap: 16px; }
+
+.logi-field { display: flex; flex-direction: column; gap: 6px; }
+
+.logi-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.logi-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafc;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.logi-input-wrap:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  background: white;
+}
+
+.logi-input-icon {
+  padding: 0 12px;
+  font-size: 15px;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.logi-input-wrap input {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1e293b;
+  background: transparent;
+}
+
+.logi-input-wrap input::placeholder { color: #cbd5e1; }
+
+.logi-pw-toggle {
+  background: none;
+  border: none;
+  padding: 0 12px;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.logi-pw-toggle:hover { opacity: 0.8; }
+
+/* ── Error ────────────────────────────────────────────────── */
+.logi-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+/* ── Submit ───────────────────────────────────────────────── */
+.logi-submit {
+  margin-top: 4px;
+  padding: 13px;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.logi-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  transform: translateY(-1px);
+}
+
+.logi-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* ── Spinner ──────────────────────────────────────────────── */
+.logi-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: logi-spin 0.7s linear infinite;
+}
+
+@keyframes logi-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Demo Accounts ────────────────────────────────────────── */
+.logi-demo {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.logi-demo-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.logi-demo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.logi-demo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+}
+
+.logi-demo-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.logi-demo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logi-demo-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.logi-demo-dept {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.logi-demo-role {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.logi-demo-role.role-admin   { background: #fee2e2; color: #b91c1c; }
+.logi-demo-role.role-analyst { background: #dbeafe; color: #1d4ed8; }
+.logi-demo-role.role-viewer  { background: #dcfce7; color: #15803d; }
+
+.logi-demo-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+/* ── Copyright ────────────────────────────────────────────── */
+.logi-copyright {
+  margin-top: 20px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.25);
+  text-align: center;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .logi-brand { display: none; }
+
+  .logi-form-panel {
+    width: 100%;
+    border-left: none;
+    padding: 32px 24px;
+    background: transparent;
+    justify-content: center;
+  }
+
+  .logi-form-card { max-width: 440px; }
+}

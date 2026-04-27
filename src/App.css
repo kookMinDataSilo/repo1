@@ -1,0 +1,285 @@
+/* ── App Layout ─────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+  color: white;
+  padding: 0 32px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.4);
+  position: sticky;
+  top: 0;
+  /* isolation: isolate 제거 — z-index stacking context를 만들지 않아야
+     헤더 내부 드롭다운이 다른 요소 위에 올라올 수 있음 */
+  z-index: 500;
+}
+
+.header-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 60px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.header-badge {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 3px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(4px);
+  color: white;
+}
+
+.header-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: white;
+  white-space: nowrap;
+}
+
+/* ── Nav ─────────────────────────────────────────────────── */
+.header-nav {
+  display: flex;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 4px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.nav-btn {
+  padding: 7px 18px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+.nav-btn.active {
+  background: white;
+  color: #1d4ed8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Body ────────────────────────────────────────────────── */
+.app-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.app-footer {
+  background: #1e293b;
+  color: #64748b;
+  text-align: center;
+  padding: 14px 32px;
+  font-size: 12px;
+}
+
+/* ── User Menu ───────────────────────────────────────────── */
+.header-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: background 0.15s;
+  position: relative;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.header-user:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+
+.user-role {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.user-chevron {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s;
+  display: inline-block;
+}
+
+.user-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* ── User Dropdown ───────────────────────────────────────── */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  min-width: 240px;
+  /* 헤더(z-index:500) 내부이므로, 이 값은 헤더 stacking context 안에서 최상위면 충분 */
+  z-index: 10;
+  overflow: hidden;
+  animation: dropdown-in 0.15s ease;
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.udrop-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 14px;
+}
+
+.udrop-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+
+.udrop-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.udrop-email {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.udrop-divider {
+  height: 1px;
+  background: #f1f5f9;
+}
+
+.udrop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+}
+
+.udrop-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.udrop-val {
+  font-size: 13px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.udrop-badge {
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.udrop-logout {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  font-size: 13px;
+  font-weight: 700;
+  color: #dc2626;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s;
+}
+
+.udrop-logout:hover {
+  background: #fef2f2;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .app-header { padding: 0 16px; }
+  .header-inner { gap: 12px; height: auto; padding: 12px 0; flex-wrap: wrap; }
+  .user-info { display: none; }
+}
