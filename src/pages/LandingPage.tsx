@@ -1,7 +1,7 @@
 import './LandingPage.css';
 
 interface Props {
-  onNavigate: (page: 'recommend' | 'company') => void;
+  onNavigate: (page: 'recommend' | 'company' | 'analysis') => void;
 }
 
 const STATS = [
@@ -51,6 +51,7 @@ const FEATURES = [
     ],
     cta: '업체 추천 시작하기',
     gradient: 'linear-gradient(135deg, #1e3a8a, #1d4ed8)',
+    disabled: true,
   },
   {
     id: 'company' as const,
@@ -67,6 +68,24 @@ const FEATURES = [
     ],
     cta: '업체 분석 시작하기',
     gradient: 'linear-gradient(135deg, #4c1d95, #7c3aed)',
+    disabled: true,
+  },
+  {
+    id: 'analysis' as const,
+    icon: '📊',
+    title: '입찰 패턴 분석',
+    badge: '파이프라인',
+    badgeColor: '#0369a1',
+    desc: 'KDE 기반 경쟁사 투찰 패턴 분석으로 최적 입찰률과 예상 낙찰확률을 도출합니다.',
+    items: [
+      'Jaccard·공동참여율 기반 경쟁사 식별',
+      '투찰률 분포 HHI 집중도 분석',
+      '몬테카를로 시뮬레이션 최적 구간 도출',
+      'Back-test 적중률 및 MAPE 검증',
+    ],
+    cta: '패턴 분석 보기',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
+    disabled: false,
   },
 ];
 
@@ -103,11 +122,11 @@ export default function LandingPage({ onNavigate }: Props) {
               업체 프로파일링과 경쟁사 분석까지 한 곳에서 확인하세요.
             </p>
             <div className="lp-hero-actions">
-              <button className="lp-btn-primary" onClick={() => onNavigate('recommend')}>
-                🔍 업체 추천 시작하기
+              <button className="lp-btn-primary" onClick={() => onNavigate('analysis')}>
+                📊 패턴 분석 바로가기
               </button>
-              <button className="lp-btn-secondary" onClick={() => onNavigate('company')}>
-                🏢 업체 분석 보기
+              <button className="lp-btn-secondary lp-btn-disabled" disabled title="준비중인 기능입니다">
+                🔍 업체 추천 (준비중)
               </button>
             </div>
           </div>
@@ -190,13 +209,18 @@ export default function LandingPage({ onNavigate }: Props) {
         <div className="lp-container">
           <div className="lp-section-header">
             <div className="lp-section-eyebrow">Core Features</div>
-            <h2 className="lp-section-title">두 가지 핵심 기능</h2>
-            <p className="lp-section-desc">입찰 전략 수립에 필요한 모든 분석을 제공합니다</p>
+            <h2 className="lp-section-title">핵심 기능</h2>
+            <p className="lp-section-desc">입찰 전략 수립에 필요한 분석을 제공합니다</p>
           </div>
 
           <div className="lp-feature-grid">
             {FEATURES.map(f => (
-              <div key={f.id} className="lp-feature-card">
+              <div key={f.id} className={`lp-feature-card ${f.disabled ? 'lp-feature-card-disabled' : ''}`}>
+                {f.disabled && (
+                  <div className="lp-feature-disabled-overlay">
+                    <span className="lp-feature-disabled-badge">🔒 준비중</span>
+                  </div>
+                )}
                 <div className="lp-feature-top" style={{ background: f.gradient }}>
                   <div className="lp-feature-icon">{f.icon}</div>
                   <span className="lp-feature-badge" style={{ background: 'rgba(255,255,255,0.2)' }}>
@@ -214,13 +238,19 @@ export default function LandingPage({ onNavigate }: Props) {
                       </li>
                     ))}
                   </ul>
-                  <button
-                    className="lp-feature-cta"
-                    style={{ borderColor: f.badgeColor, color: f.badgeColor }}
-                    onClick={() => onNavigate(f.id)}
-                  >
-                    {f.cta} →
-                  </button>
+                  {f.disabled ? (
+                    <button className="lp-feature-cta lp-feature-cta-disabled" disabled>
+                      준비중
+                    </button>
+                  ) : (
+                    <button
+                      className="lp-feature-cta"
+                      style={{ borderColor: f.badgeColor, color: f.badgeColor }}
+                      onClick={() => onNavigate(f.id)}
+                    >
+                      {f.cta} →
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -267,11 +297,14 @@ export default function LandingPage({ onNavigate }: Props) {
             <p className="lp-cta-desc">공고 정보 입력만으로 수천 개의 낙찰 데이터를 즉시 분석합니다</p>
           </div>
           <div className="lp-cta-actions">
-            <button className="lp-cta-btn-primary" onClick={() => onNavigate('recommend')}>
-              🔍 업체 추천
+            <button className="lp-cta-btn-primary" onClick={() => onNavigate('analysis')}>
+              📊 패턴 분석 시작하기
             </button>
-            <button className="lp-cta-btn-outline" onClick={() => onNavigate('company')}>
-              🏢 업체 분석
+            <button className="lp-cta-btn-outline lp-btn-disabled" disabled title="준비중인 기능입니다">
+              🔍 업체 추천 (준비중)
+            </button>
+            <button className="lp-cta-btn-outline lp-btn-disabled" disabled title="준비중인 기능입니다">
+              🏢 업체 분석 (준비중)
             </button>
           </div>
         </div>

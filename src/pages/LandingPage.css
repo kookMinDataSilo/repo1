@@ -442,11 +442,43 @@
   overflow: hidden;
   border: 1px solid #e2e8f0;
   transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
 }
 
 .lp-feature-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+}
+
+/* ── disabled 카드 ── */
+.lp-feature-card-disabled {
+  filter: grayscale(0.55);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.lp-feature-card-disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.lp-feature-disabled-overlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+}
+
+.lp-feature-disabled-badge {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(4px);
 }
 
 .lp-feature-top {
@@ -539,6 +571,19 @@
 .lp-feature-cta:hover {
   filter: brightness(1.1);
   transform: translateX(2px);
+}
+
+.lp-feature-cta-disabled {
+  border-color: #cbd5e1 !important;
+  color: #94a3b8 !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.lp-btn-disabled {
+  opacity: 0.45;
+  cursor: not-allowed !important;
+  pointer-events: none;
 }
 
 /* ── Tech Stack ──────────────────────────────────────────── */

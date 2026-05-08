@@ -4,18 +4,20 @@ import LandingPage from './pages/LandingPage';
 import RecommendPage from './pages/RecommendPage';
 import CompanyPage from './pages/CompanyPage';
 import AdminPage from './pages/AdminPage';
+import AnalysisPage from './pages/AnalysisPage';
 import { getSession, logout } from './utils/auth';
 import type { User } from './utils/auth';
 import { ROLE_LABEL, ROLE_COLOR } from './utils/auth';
 import './App.css';
 
-type Page = 'home' | 'recommend' | 'company' | 'admin';
+type Page = 'home' | 'recommend' | 'company' | 'admin' | 'analysis';
 
 const PAGE_PATH: Record<Page, string> = {
   home:      '/',
   recommend: '/recommend',
   company:   '/company',
   admin:     '/admin',
+  analysis:  '/analysis',
 };
 
 const PATH_PAGE: Record<string, Page> = {
@@ -23,6 +25,7 @@ const PATH_PAGE: Record<string, Page> = {
   '/recommend': 'recommend',
   '/company':   'company',
   '/admin':     'admin',
+  '/analysis':  'analysis',
 };
 
 function pathToPage(path: string): Page {
@@ -108,16 +111,26 @@ export default function App() {
               홈
             </button>
             <button
-              className={`nav-btn ${page === 'recommend' ? 'active' : ''}`}
-              onClick={() => navigate('recommend')}
+              className="nav-btn nav-btn-disabled"
+              disabled
+              title="현재 비활성 기능입니다"
             >
               🔍 업체 추천
+              <span className="nav-badge-disabled">준비중</span>
             </button>
             <button
-              className={`nav-btn ${page === 'company' ? 'active' : ''}`}
-              onClick={() => navigate('company')}
+              className="nav-btn nav-btn-disabled"
+              disabled
+              title="현재 비활성 기능입니다"
             >
               🏢 업체 분석
+              <span className="nav-badge-disabled">준비중</span>
+            </button>
+            <button
+              className={`nav-btn ${page === 'analysis' ? 'active' : ''}`}
+              onClick={() => navigate('analysis')}
+            >
+              📊 입찰 패턴 분석
             </button>
             {user.role === 'admin' && (
               <button
@@ -196,6 +209,7 @@ export default function App() {
         {page === 'home'      && <LandingPage onNavigate={navigate} />}
         {page === 'recommend' && <RecommendPage user={user} />}
         {page === 'company'   && <CompanyPage user={user} />}
+        {page === 'analysis'  && <AnalysisPage />}
         {page === 'admin'     && user.role === 'admin' && <AdminPage />}
         {page === 'admin'     && user.role !== 'admin' && (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', gap: 16, color: '#64748b' }}>
